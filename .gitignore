@@ -1,3 +1,38 @@
+##########################
+# Project Input and Output
+##########################
+
+# Secrets saved in environment files
+.env*
+# Allow example environment file
+!.env.example*
+
+# Virtual environment folder
+.venv/
+
+#############################
+# IPython/Jupyter Checkpoints
+#############################
+
+.ipynb_checkpoints
+.ipynb_checkpoints/
+
+########
+# MISC.
+########
+
+__pycache__/
+.doit.db
+.doit.db.db
+.doit-db.sqlite
+*Thumbs.db
+.vscode/
+.claude/
+
+#####################
+# Repo specific files
+#####################
+
 # User-specific configuration files
 directories-remove.txt
 home-directories.txt
@@ -8,8 +43,3 @@ packages-install.txt
 packages-remove.txt
 pacman.conf
 
-# Ignore virtual environment folder
-.venv/
-
-# Ignore .claude directory
-.claude/
