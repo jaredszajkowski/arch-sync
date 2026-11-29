@@ -16,8 +16,11 @@ dependencies = []
 Repository = "https://github.com/jaredszajkowski/arch-sync"
 
 [tool.uv]
-# src/ is a flat directory of Bash step scripts, not an installable package
+# src/ is a flat directory of scripts, not an installable package
 package = false
+
+[tool.ruff]
+line-length = 88
 
 # Note: To ignore the .venv folder in Dropbox, run the following:
 # $ mkdir -p .venv
