@@ -22,6 +22,7 @@ install_packages() {
     if [[ ${#to_install[@]} -gt 0 ]]; then
         log_info "Installing official packages: ${to_install[*]}"
         sudo pacman -S --needed --noconfirm "${to_install[@]}"
+        show_package_notes "${to_install[@]}"
     else
         log_info "All official packages already installed"
     fi

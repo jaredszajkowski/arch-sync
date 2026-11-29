@@ -1,0 +1,5 @@
+Enable and start the Tailscale daemon:
+  sudo systemctl enable --now tailscaled
+
+Authenticate this machine with your tailnet:
+  sudo tailscale up

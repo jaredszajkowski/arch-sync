@@ -42,4 +42,5 @@ packages-aur-install.txt
 packages-install.txt
 packages-remove.txt
 pacman.conf
+package-notes/
 

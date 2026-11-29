@@ -27,6 +27,7 @@ install_aur_packages() {
     if [[ ${#to_install[@]} -gt 0 ]]; then
         log_info "Installing AUR packages: ${to_install[*]}"
         yay -S --needed --noconfirm "${to_install[@]}"
+        show_package_notes "${to_install[@]}"
     else
         log_info "All AUR packages already installed"
     fi

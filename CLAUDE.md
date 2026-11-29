@@ -25,7 +25,7 @@ Prerequisites: `git`, `yay` (AUR helper). The script will error early if `yay` i
 ## Script layout
 
 - `src/arch-sync.sh` — orchestrator; runs the other step scripts in `src/` in order.
-- `src/common.sh` — sourced library shared by every step: config-path variables, color/log helpers (`log_info` etc.), the entry parsers `parse_entry()` and `entry_name()`, and the non-root guard. Sourced, never executed directly.
+- `src/common.sh` — sourced library shared by every step: config-path variables, color/log helpers (`log_info` etc.), the entry parsers `parse_entry()` and `entry_name()`, `show_package_notes()`, and the non-root guard. Sourced, never executed directly.
 - `src/<step>.sh` — one script per step (see execution order below). Each sources `common.sh`, defines its function(s), and calls the function. Step-private helpers live with their step: `dedupe_internal`/`dedupe_install_against_remove` in `dedupe-package-lists.sh`, `sort_list_file` in `sort-package-lists.sh`.
 
 ## Configuration files
@@ -42,6 +42,7 @@ All configuration files live in the `config/` directory. Each tracked config fil
 | `config/home-files.txt` | File paths relative to `$HOME` to symlink into `~/Cloud_Storage/Dropbox` (copies existing file into sync target before linking) |
 | `config/mirrorlist` | Copied verbatim to `/etc/pacman.d/mirrorlist` |
 | `config/pacman.conf` | Copied verbatim to `/etc/pacman.conf` |
+| `config/package-notes/<pkg>.txt` | Optional post-install notes, printed once by the install steps right after `<pkg>` is installed (template dir: `package-notes.example/`) |
 
 All list files support `#` comments and blank lines. One entry per line. Entries can be scoped to specific hostnames using `@hostname` tags (see below).
 
@@ -57,8 +58,8 @@ All list files support `#` comments and blank lines. One entry per line. Entries
 6. `remove-directories.sh` — remove listed directories (interactive confirmation)
 7. `link-home-directories.sh` — link home directories to `~/Cloud_Storage/Dropbox` (creates symlinks; renames existing dirs to `<dir>_old`; skips with a warning any entry that already resolves inside `$SYNC_DIR` through a linked parent, e.g. `Pictures/Screenshots` once `Pictures` is linked)
 8. `link-home-files.sh` — link home files to `~/Cloud_Storage/Dropbox` (copies existing file into sync target if missing, then renames original to `<file>_old` and creates symlink; same linked-parent guard as step 7)
-9. `install-packages.sh` — install official packages (skips already-installed)
-10. `install-aur-packages.sh` — install AUR packages (skips already-installed)
+9. `install-packages.sh` — install official packages (skips already-installed), then print post-install notes for the newly installed ones via `show_package_notes()`
+10. `install-aur-packages.sh` — install AUR packages (skips already-installed), then print post-install notes the same way
 11. `sort-package-lists.sh` — sort the package list files alphabetically (`packages-install.txt`, `packages-aur-install.txt`, `packages-remove.txt`) — leading comment header is preserved; inline comments and `@hostname` tags stay attached to their entry; blank lines within the body are dropped
 
 ## Hostname-based filtering
