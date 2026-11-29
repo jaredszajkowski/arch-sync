@@ -189,6 +189,30 @@ Licensed under the MIT License. See LICENSE for more information.
 
 This project is under periodic active development. It is not yet ready for production use, but it is being used on my personal machines and I am happy to share it with others who may find it useful. I welcome contributions and suggestions for improvement.
 
+## Versioning
+
+This project follows [Semantic Versioning](https://semver.org/). Version numbers are in the format `vMAJOR.MINOR.PATCH`, where:
+
+- `MAJOR` version changes indicate incompatible API changes.
+- `MINOR` version changes indicate added functionality in a backwards-compatible manner.
+- `PATCH` version changes indicate backwards-compatible bug fixes.
+
+Versioning is done with the following commands:
+
+```bash
+# Tag the current version
+git tag -a v0.1.0 -m "v0.1.0"
+
+# Push the tags to the remote repository
+git push origin main --tags
+
+# Create a release for the current version
+gh release create v0.1.0 --generate-notes
+
+# Pull updated change log
+git pull
+```
+
 ## Change Log
 
 See [CHANGELOG.md](CHANGELOG.md).

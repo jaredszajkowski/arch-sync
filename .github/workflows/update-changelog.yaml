@@ -25,7 +25,11 @@ jobs:
         uses: stefanzweifel/changelog-updater-action@v1
         with:
           latest-version: ${{ github.event.release.tag_name }}
-          release-notes: ${{ github.event.release.body }}
+          # -- old code --
+          # release-notes: ${{ github.event.release.body }}
+          # -- new code --
+          # No release-notes input: the content under "## [Unreleased]" in
+          # CHANGELOG.md is used as the release notes.
 
       - name: Commit updated CHANGELOG
         uses: stefanzweifel/git-auto-commit-action@v5

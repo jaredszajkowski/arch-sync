@@ -92,3 +92,11 @@ Dropped entries are reported with `[WARN]`. Comments and blank lines are preserv
 - `set -e` is active in every step script and in the orchestrator. Because the orchestrator runs steps as subprocesses, a step exiting non-zero aborts the whole run (matching the previous single-script behavior).
 - Package removal failures are logged as warnings and skipped rather than aborting (changed from earlier behavior that used `set -e` on removal).
 - A remove-list entry that resolves through another package's `Provides` (rather than being a real installed package) will pass the `pacman -Qi` guard but then fail `yay -Rns` with `error: target not found` and exit status 1. This surfaces as a `[WARN] Failed to remove ...` line; the script continues. This is **intentional** — the visible error is a flag to investigate the entry, not a bug. Do not "fix" the guard to match exact installed names (e.g. `grep -Fxq` against `pacman -Qq`), as that would silently drop the entry and suppress the signal. Example: `pandoc-cli` is provided by `pandoc-bin`, so listing `pandoc-cli` for removal warns every run unless the line is deleted.
+
+## Changelog
+
+`CHANGELOG.md` follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and is finalized by the `.github/workflows/update-changelog.yaml` action when a GitHub release is published.
+
+- **When committing to `main`**, if the commit changes features or functionality, add a bullet for it under `## [Unreleased]` in `CHANGELOG.md` in the same commit. Put each bullet under the matching subheading: `### Added`, `### Changed`, `### Deprecated`, `### Removed`, `### Fixed`, or `### Security`. If a subheading is missing (e.g. after a release), recreate all six in that order.
+- **Only feature and functionality changes belong in the changelog.** Skip docs/README/CLAUDE.md edits, `.gitignore`, assets, tooling (`pyproject.toml`, `uv.lock`), and personal config list contents.
+- **Do not create version headings or edit released sections by hand.** On release, the action moves the `## [Unreleased]` content into a new `## vX.Y.Z - date` section and updates the Unreleased compare link. Leave the `## [Unreleased](…compare/<last-tag>...HEAD)` heading and its link in place, at the top of the file.
