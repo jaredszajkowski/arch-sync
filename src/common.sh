@@ -14,6 +14,7 @@ HOME_DIRS="${CONFIG_DIR}/home-directories.txt"
 HOME_FILES="${CONFIG_DIR}/home-files.txt"
 MIRROR_LIST="${CONFIG_DIR}/mirrorlist"
 PACMAN_CONF="${CONFIG_DIR}/pacman.conf"
+PACKAGE_NOTES_DIR="${CONFIG_DIR}/package-notes"
 SYNC_DIR="$HOME/Cloud_Storage/Dropbox"
 
 # Colors for output
@@ -101,6 +102,27 @@ entry_name() {
     [[ -z "$entry" ]] && return 1
 
     echo "$has_tags $entry"
+}
+
+# Display post-install notes for packages that were just installed.
+# Notes live in $PACKAGE_NOTES_DIR/<package>.txt. Call this only with the
+# packages that this run actually installed, so each note is shown once —
+# on the run that installs the package — and never again while it stays
+# installed. Packages that are still not installed are skipped.
+show_package_notes() {
+    [[ -d "$PACKAGE_NOTES_DIR" ]] || return 0
+
+    local pkg note
+    for pkg in "$@"; do
+        note="${PACKAGE_NOTES_DIR}/${pkg}.txt"
+        [[ -f "$note" ]] || continue
+        pacman -Qq "$pkg" &>/dev/null || continue
+
+        echo
+        echo -e "${BLUE}[NOTE]${NC} Post-install notes for ${pkg}:"
+        sed 's/^/    /; s/^ *$//' "$note"
+        echo
+    done
 }
 
 # Check if running as root

@@ -30,7 +30,7 @@ $ git clone https://github.com/username/arch-sync.git
 
 ```bash
 $ cd arch-sync/config
-$ for f in *.example; do cp "$f" "${f%.example}"; done
+$ for f in *.example; do cp -r "$f" "${f%.example}"; done
 ```
 
 The files to edit are `packages-install.txt`, `packages-aur-install.txt`, `packages-remove.txt`, `directories-remove.txt`, `home-directories.txt`, `home-files.txt`, `mirrorlist`, and `pacman.conf` — all located in `config/`.
@@ -96,6 +96,7 @@ All configuration files live in the `config/` directory. Each file has a corresp
 * `config/home-files.txt`: A list of home file paths (relative to `$HOME`) to symlink into `~/Cloud_Storage/Dropbox`.
 * `config/mirrorlist`: Custom mirrorlist for pacman, copied verbatim to `/etc/pacman.d/mirrorlist`.
 * `config/pacman.conf`: Custom pacman configuration, copied verbatim to `/etc/pacman.conf`.
+* `config/package-notes/`: Optional post-install notes, one `<package>.txt` file per package (see below).
 
 Each of these files can be edited to include the packages (1 package per line) and Arch Linux configuration files you want to manage across your machines.
 
@@ -135,6 +136,29 @@ Documents    @arbook
 # Link ~/.gitconfig only on arbook
 .gitconfig    @arbook
 ```
+
+## Post-Install Notes
+
+Some packages need manual setup after they are installed (enabling a service, logging in, etc.). To get a reminder, create a text file named after the package in `config/package-notes/`:
+
+```
+config/package-notes/tailscale.txt
+```
+
+```
+Enable and start the Tailscale daemon:
+  sudo systemctl enable --now tailscaled
+
+Authenticate this machine with your tailnet:
+  sudo tailscale up
+```
+
+**How it works:**
+
+- Works for packages in both `packages-install.txt` and `packages-aur-install.txt`.
+- The note is printed right after the install step, and only for packages that run actually installed. Packages that were already installed are skipped, so each note is shown once per machine. If the package is later removed and reinstalled, the note is shown again.
+- Packages without a notes file print nothing extra.
+- See `config/package-notes.example/` for a starter template.
 
 ## Hostname-Based Filtering
 

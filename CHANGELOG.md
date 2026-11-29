@@ -6,6 +6,8 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 
+- Post-install notes: a `config/package-notes/<package>.txt` file is displayed once, right after that package is installed by `install-packages.sh` or `install-aur-packages.sh`.
+
 ### Changed
 
 ### Deprecated
